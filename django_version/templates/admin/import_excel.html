@@ -1,0 +1,69 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static admin_modify %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+&rsaquo; <a href="{% url 'admin:assignments_assignment_changelist' %}">Assignments</a>
+&rsaquo; {{ title }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="module aligned">
+    <h1>{{ title }}</h1>
+    
+    <div class="form-row">
+        <p>{{ help_text }}</p>
+        
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <h3>📋 Excel Format Requirements:</h3>
+            <ul>
+                <li><strong>name</strong> - Student name (required)</li>
+                <li><strong>email</strong> - Student email (required)</li>
+                <li><strong>aiml_score</strong> - AI/ML score (0-30)</li>
+                <li><strong>fullstack_score</strong> - Full Stack score (0-30)</li>
+                <li><strong>logic_score</strong> - Logic & Reasoning score (0-40)</li>
+                <li><strong>programming_score</strong> - Programming score (0-100)</li>
+                <li><strong>total_score</strong> - Total score (optional, will be calculated if not provided)</li>
+                <li><strong>status</strong> - Status (PASSED/FAILED, optional)</li>
+            </ul>
+            <p><em>Note: New students will be created if they don't exist. Existing students will be updated.</em></p>
+        </div>
+    </div>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-row">
+            <div>
+                <label for="excel_file">Select Excel File:</label>
+                <input type="file" name="excel_file" id="excel_file" accept=".xlsx,.xls" required>
+            </div>
+        </div>
+        
+        <div class="submit-row">
+            <input type="submit" value="Import Data" class="default" />
+            <a href="{% url 'admin:assignments_assignment_changelist' %}" class="button cancel-link">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<style>
+.form-row {
+    margin-bottom: 15px;
+}
+.form-row label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.form-row input[type="file"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 300px;
+}
+</style>
+{% endblock %}
